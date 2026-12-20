@@ -1,0 +1,208 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Employee Salary Analysis Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<header class="header">
+    <div>
+        <h1>Employee Salary Analysis</h1>
+        <p>Salary insights based on department, experience and job roles</p>
+    </div>
+</header>
+
+<main class="container">
+
+    <section class="welcome">
+        <h2>Dashboard Overview</h2>
+        <p>Explore employee salary information through interactive charts and data.</p>
+    </section>
+
+    <!-- Summary Cards -->
+    <section class="summary-grid">
+
+        <div class="summary-card">
+            <h3>Total Employees</h3>
+            <p>{{ summary['total_employees'] }}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Average Monthly Income</h3>
+            <p>{{ "{:,.2f}".format(summary['average_income']) }}</p>
+            <small>Dataset units</small>
+        </div>
+
+        <div class="summary-card">
+            <h3>Departments</h3>
+            <p>{{ departments|length }}</p>
+        </div>
+
+        <div class="summary-card">
+            <h3>Job Roles</h3>
+            <p>{{ job_roles|length }}</p>
+        </div>
+
+    </section>
+
+    <!-- Charts -->
+    <section class="section">
+        <h2>Salary Visualizations</h2>
+
+        <div class="chart-grid">
+
+            <div class="chart-card">
+                <h3>Department-wise Average Income</h3>
+                <img src="{{ url_for('static', filename='charts/department_salary.png') }}"
+                     alt="Department salary chart">
+            </div>
+
+            <div class="chart-card">
+                <h3>Experience-wise Average Income</h3>
+                <img src="{{ url_for('static', filename='charts/experience_salary.png') }}"
+                     alt="Experience salary chart">
+            </div>
+
+            <div class="chart-card">
+                <h3>Designation-wise Average Income</h3>
+                <img src="{{ url_for('static', filename='charts/designation_salary.png') }}"
+                     alt="Designation salary chart">
+            </div>
+
+            <div class="chart-card">
+                <h3>Job Role-wise Average Income</h3>
+                <img src="{{ url_for('static', filename='charts/jobrole_salary.png') }}"
+                     alt="Job role salary chart">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Department Table -->
+    <section class="section">
+        <h2>Department Salary Analysis</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Department</th>
+                        <th>Total Employees</th>
+                        <th>Average Monthly Income</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in departments %}
+                    <tr>
+                        <td>{{ item['Department'] }}</td>
+                        <td>{{ item['total_employees'] }}</td>
+                        <td>{{ "{:,.2f}".format(item['average_income']) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Experience Table -->
+    <section class="section">
+        <h2>Experience Salary Analysis</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Experience Group</th>
+                        <th>Total Employees</th>
+                        <th>Average Monthly Income</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in experience %}
+                    <tr>
+                        <td>{{ item['Experience_Group'] }}</td>
+                        <td>{{ item['total_employees'] }}</td>
+                        <td>{{ "{:,.2f}".format(item['average_income']) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Job Role Table -->
+    <section class="section">
+        <h2>Job Role Salary Analysis</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Job Role</th>
+                        <th>Average Monthly Income</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for item in job_roles %}
+                    <tr>
+                        <td>{{ item['JobRole'] }}</td>
+                        <td>{{ "{:,.2f}".format(item['average_income']) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Top Employees -->
+    <section class="section">
+        <h2>Top 10 Highest-Paid Employees</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Employee ID</th>
+                        <th>Department</th>
+                        <th>Job Role</th>
+                        <th>Designation</th>
+                        <th>Monthly Income</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for employee in top_employees %}
+                    <tr>
+                        <td>{{ employee['Employee_ID'] }}</td>
+                        <td>{{ employee['Department'] }}</td>
+                        <td>{{ employee['JobRole'] }}</td>
+                        <td>{{ employee['Designation'] }}</td>
+                        <td>{{ "{:,.2f}".format(employee['MonthlyIncome']) }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>Employee Salary Analysis Project | Data Analytics</p>
+</footer>
+
+</body>
+</html>
