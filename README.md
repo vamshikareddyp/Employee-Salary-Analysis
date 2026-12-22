@@ -19,6 +19,30 @@ The repository includes the original HR dataset, processed data files, database 
 - Flask-based application interface
 - Processed dataset and outlier report
 
+
+## Screenshots
+
+### Dataset Inspection
+![Dataset Inspection](screenshots/data-inspection.png)
+
+### Data Cleaning
+![Data Cleaning Output](screenshots/cleaning-output.png)
+
+### SQL Query Results
+![SQL Query Results](screenshots/sql-output.png)
+
+### Data Visualisations
+![Data Visualisations](static/charts/department_salary.png)
+
+![Experience Salary Analysis](static/charts/experience_salary.png)
+
+![Designation Salary Analysis](static/charts/designation_salary.png)
+
+![Job Role Salary Analysis](static/charts/jobrole_salary.png)
+
+### Dashboard
+![Employee Salary Dashboard](screenshots/dashboard.png)
+
 ## Technology Stack
 
 - Python
